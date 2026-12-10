@@ -29,7 +29,10 @@
     <link rel="stylesheet" id="color-stylesheet" href="">
     <script>
         // Prevent "Theme Flash" by applying the href before the body renders
-        var savedTheme = localStorage.getItem('theme') || "index";
+        // Wolf Store always opens the exploit interface in Compact layout.
+        localStorage.setItem('theme', 'compact');
+        localStorage.setItem('jailbreakFlavor', 'GoldHEN');
+        var savedTheme = 'compact';
         var savedColor = localStorage.getItem('color') || "default";
         if (savedTheme) {
             document.getElementById('main-stylesheet').setAttribute('href', './includes/css/layouts/' + savedTheme + '.css');
@@ -863,6 +866,21 @@
     </script>
 
     <script src="./wolf-store.js"></script>
+    <script>
+    (function(){
+      localStorage.setItem('theme','compact');
+      localStorage.setItem('jailbreakFlavor','GoldHEN');
+      if (sessionStorage.getItem('wolfAutoLaunchAfterCache') === '1') {
+        sessionStorage.removeItem('wolfAutoLaunchAfterCache');
+        window.addEventListener('load', function(){
+          setTimeout(function(){
+            var launch = document.getElementById('pslogo');
+            if (launch) launch.click();
+          }, 1400);
+        });
+      }
+    })();
+    </script>
 
 </body>
 

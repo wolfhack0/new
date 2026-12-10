@@ -123,3 +123,8 @@ body.wolf-games-active #wolf-games-panel.is-open{display:flex!important}
   #wolf-games-panel { left: 18vw !important; width: 64vw !important; top: 40vh !important; height: 40vh !important; }
   #wolf-games-panel img { max-width: 48% !important; }
 }
+
+/* Fully automatic customer mode: no settings and no manual launch control. */
+#pslogo { display:none!important; }
+#initial-screen { justify-content:center!important; }
+#initial-screen > * { display:none!important; }
