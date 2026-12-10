@@ -301,3 +301,17 @@ main.wolf-engine-window > #exploit-main-screen * { display:none !important; visi
     width: 42px !important;
     height: 42px !important;
 }
+/* تكبير زر تشغيل التعديل الرئيسي */
+#pslogo #ps-logo-container {
+    width: 260px !important;
+    min-width: 260px !important;
+    height: 75px !important;
+    min-height: 75px !important;
+    padding: 15px !important;
+    border: 2px solid #f2c94c !important;
+    border-radius: 12px !important;
+}
+
+#pslogo {
+    transform: scale(1.15) !important;
+}
