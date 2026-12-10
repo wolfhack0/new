@@ -44,6 +44,11 @@
       status.setAttribute('aria-hidden', 'true');
     }
     window.wolfStoreStatus = showStatus;
+    var launchControl = document.getElementById('ps-logo-container');
+    if (launchControl) launchControl.addEventListener('click', function () {
+      showStatus('loading', 'جاري التشغيل...', 'يرجى الانتظار');
+      if (progress) progress.style.width = '8%';
+    });
     var runButton = document.getElementById('exploitRun');
     if (runButton) runButton.addEventListener('click', function () {
       showStatus('loading', 'جاري التشغيل...', 'يرجى الانتظار');
