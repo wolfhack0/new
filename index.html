@@ -871,28 +871,10 @@
     <script src="./wolf-store.js"></script>
     <script>
     (function(){
+      // Keep the compact Wolf Store layout, but let the customer choose the HEN
+      // and launch manually using the original exploit button.
       localStorage.setItem('theme','compact');
-      localStorage.setItem('jailbreakFlavor','GoldHEN');
       localStorage.setItem('language','ar');
-      if (sessionStorage.getItem('wolfAutoLaunchAfterCache') === '1') {
-        sessionStorage.removeItem('wolfAutoLaunchAfterCache');
-        var started = false;
-        function startWolfGoldHEN(){
-          if (started) return;
-          var run = document.getElementById('exploitRun');
-          if (!run || typeof window.jailbreak !== 'function' || typeof window.chooseHEN !== 'function') {
-            if (window.wolfStoreStatus) window.wolfStoreStatus('failure','تعذر بدء التشغيل','أعد تحميل الصفحة وحاول مرة أخرى');
-            return;
-          }
-          started = true;
-          localStorage.setItem('jailbreakFlavor','GoldHEN');
-          if (window.user) window.user.currentJbFlavor = 'GoldHEN';
-          if (window.wolfStoreStatus) window.wolfStoreStatus('loading','جاري تشغيل GoldHEN...','يتم تشغيل التعديل تلقائيًا، يرجى الانتظار');
-          setTimeout(function(){ run.click(); }, 900);
-        }
-        if (document.readyState === 'complete') setTimeout(startWolfGoldHEN, 1200);
-        else window.addEventListener('load', function(){ setTimeout(startWolfGoldHEN, 1200); }, {once:true});
-      }
     })();
     </script>
 
