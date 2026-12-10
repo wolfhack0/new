@@ -24,15 +24,22 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050505 url
 </head>
 <body>
 <main class="cache-workspace">
- <section class="cache-card" style="grid-column:1/-1;text-align:center">
-  <h1>WOLF STORE</h1>
-  <h2>تحميل الكاش تلقائيًا</h2>
-  <p>يتم تجهيز ملفات التشغيل والتعرّف على الجهاز تلقائيًا. يرجى الانتظار.</p>
+ <section class="cache-card">
+  <h1>إعدادات ولف ستور</h1>
+  <p>حدد تفضيلات الواجهة قبل الانتقال. سيتم حفظ اختياراتك تلقائيًا.</p>
+  <label>لغة الواجهة<select id="languageChoice"><option value="ar">العربية</option><option value="en">English</option></select></label>
+  <label>شكل عرض النظام<select id="layoutChoice"><option value="index">العرض الكامل</option><option value="compact">العرض المختصر</option></select></label>
+  <label>لون النظام<select id="colorChoice"><option value="default">الافتراضي</option><option value="vibrant">Vibrant</option><option value="catppuccino">Catppuccino</option></select></label>
+ </section>
+ <section class="cache-card">
+  <h2>التعرّف التلقائي على الجهاز</h2>
   <p>نوع الجهاز: <strong id="deviceType">جارٍ الفحص...</strong></p>
   <p>إصدار النظام: <span class="fw-pill" id="firmwareValue">جارٍ التعرّف...</span></p>
+  <h2 style="margin-top:14px">تحميل الكاش</h2>
   <div class="cache-progress"><span id="progressFill"></span></div>
   <p id="cacheStatus" aria-live="polite">جاري تجهيز الكاش...</p>
  </section>
+ <div class="cache-action"><span class="cache-note">بعد انتهاء الكاش، اضغط للانتقال إلى صفحة التعديل.</span><button id="continueButton" type="button">انتقل لصفحة التعديل</button></div>
 </main>
 <iframe id="cacheFrame" src="about:blank" title="Cache loader" style="position:absolute;width:1px;height:1px;left:-10px;top:-10px;border:0"></iframe>
 <script src="./includes/js/storage.js"></script><script src="./includes/js/testMode.js"></script><script src="./includes/js/firmware.js"></script>
@@ -43,29 +50,19 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050505 url
  document.getElementById('deviceType').textContent=isPS4Console()?'PlayStation 4':'لم يتم التعرف على PS4';
  document.getElementById('firmwareValue').textContent=fwVersion||'غير معروف';
  function loadChoice(id,key,fallback){var el=document.getElementById(id);el.value=localStorage.getItem(key)||fallback;el.addEventListener('change',function(){localStorage.setItem(key,el.value);});}
- // Fixed store configuration: compact layout and GoldHEN, with no user settings.
- localStorage.setItem('theme','compact');
- localStorage.setItem('jailbreakFlavor','GoldHEN');
- localStorage.setItem('language','ar');
- localStorage.setItem('color','default');
- function finish(message, success){if(done)return;done=true;fillEl.style.width='100%';statusEl.textContent=message;
-  if(success){
-   sessionStorage.setItem('wolfAutoLaunchAfterCache','1');
-   statusEl.textContent=message+' جاري الانتقال لصفحة التعديل...';
-   setTimeout(function(){ window.location.href=mainPage; },1200);
-  }
- }
- if (continueBtn) continueBtn.style.display='none';
+ loadChoice('languageChoice','language','ar');loadChoice('layoutChoice','theme','index');loadChoice('colorChoice','color','default');
+ function finish(message){if(done)return;done=true;fillEl.style.width='100%';statusEl.textContent=message;continueBtn.classList.add('ready');}
+ continueBtn.addEventListener('click',function(){window.location.href=mainPage;});
  window.addEventListener('message',function(event){var data=event.data;if(!data||!data.type)return;
   if(data.type==='CACHE_CHECKING')statusEl.textContent='جاري فحص ملفات الكاش...';
   else if(data.type==='CACHE_DOWNLOADING')statusEl.textContent='جاري تحميل ملفات الكاش...';
   else if(data.type==='CACHE_PROGRESS'){if(data.percent>=0){fillEl.style.width=data.percent+'%';statusEl.textContent='جاري تحميل الكاش... '+data.percent+'%';}else statusEl.textContent='جاري تحميل ملفات الكاش...';}
-  else if(data.type==='CACHE_COMPLETE'||data.type==='CACHE_UPDATED')finish('اكتمل تحميل الكاش بنجاح.',true);
-  else if(data.type==='CACHE_UP_TO_DATE')finish('الكاش محدث بالفعل وجاهز.',true);
-  else if(data.type==='CACHE_ERROR')finish('فشل تحميل الكاش. أعد تشغيل الجهاز وحاول مرة أخرى.');
+  else if(data.type==='CACHE_COMPLETE'||data.type==='CACHE_UPDATED')finish('اكتمل تحميل الكاش بنجاح.');
+  else if(data.type==='CACHE_UP_TO_DATE')finish('الكاش محدث بالفعل وجاهز.');
+  else if(data.type==='CACHE_ERROR')finish('تعذر تحديث الكاش: '+(data.reason||'خطأ غير معروف')+'. يمكنك المتابعة أو إعادة المحاولة.');
  },false);
  statusEl.textContent='جاري بدء الكاش للنظام '+(fwVersion||'غير معروف')+'...';
- if(targetPage)frame.src=targetPage;else finish('لم يتم التعرف على إصدار النظام. تأكد من توافق الجهاز.');
+ if(targetPage)frame.src=targetPage;else finish('لم يتم التعرف على إصدار النظام. راجع توافق الجهاز قبل المتابعة.');
 })();
 </script>
 </body></html>
