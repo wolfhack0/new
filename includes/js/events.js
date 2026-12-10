@@ -26,33 +26,12 @@ ui.exploitRunBtn.addEventListener('click', function () {
     jailbreak();
 });
 
-// Bind the launch action to the complete visible button, not only its inner label.
-// This keeps the custom Wolf Store button connected to the original exploit engine.
-var wolfLaunchButton = document.getElementById('pslogo');
-if (wolfLaunchButton) {
-    wolfLaunchButton.addEventListener('click', async function (event) {
-        event.preventDefault();
-        if (user.blockJailbreak) return;
-        user.blockJailbreak = true;
-        chooseHEN();
-        try {
-            if (!isPS4Console() && !devMode) {
-                user.blockJailbreak = false;
-                if (window.wolfStoreStatus) {
-                    window.wolfStoreStatus('failure', 'فشل التشغيل', 'يجب فتح الصفحة من متصفح جهاز PS4');
-                }
-                return;
-            }
-            await jailbreak();
-        } catch (error) {
-            user.blockJailbreak = false;
-            console.error('Wolf Store launch failed:', error);
-            if (window.wolfStoreStatus) {
-                window.wolfStoreStatus('failure', 'فشل التشغيل', 'اعد تشغيل الجهاز وحاول مرة اخري');
-            }
-        }
-    });
-}
+ui.psLogoContainer.addEventListener('click', function () {
+    if (user.blockJailbreak) return;
+    user.blockJailbreak = true;
+    chooseHEN();
+    jailbreak();
+});
 
 // Tab switching
 var TAB_SECTIONS = {

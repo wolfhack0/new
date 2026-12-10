@@ -45,8 +45,6 @@ async function jailbreak() {
     handler();
   } else {
     log("Error: Invalid exploit chain selected", "red");
-    if (window.wolfStoreStatus) window.wolfStoreStatus("failure", "فشل التشغيل", "اعد تشغيل الجهاز وحاول مرة اخري");
-    user.blockJailbreak = false;
   }
 }
 
