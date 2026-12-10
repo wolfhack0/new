@@ -80,21 +80,20 @@ function isGoldHENVersionAllowed(version) {
 }
 
 function saveJbFlavor(name, value) {
+    // HEN flavor is selected on the cache/setup screen and retained for the exploit page.
+    var allowed = ['GoldHEN', 'PS4HEN', 'nexHEN'];
+    if (allowed.indexOf(value) === -1) value = 'GoldHEN';
     storage.set('jailbreakFlavor', value);
-    // Sync the other radio button
-    var otherName = (name === 'hen') ? 'hen2' : 'hen';
-    var otherHenRadio = document.querySelector('input[name="' + otherName + '"][value="' + value + '"]');
-    if (otherHenRadio) otherHenRadio.checked = true;
     user.currentJbFlavor = value;
     chooseHEN();
 }
 
 function loadJbFlavor() {
-    var flavor = user.currentJbFlavor || DEFAULT_HEN;
-    var henRadio  = document.querySelector('input[name="hen"][value="' + flavor + '"]');
-    var hen2Radio = document.querySelector('input[name="hen2"][value="' + flavor + '"]');
-    if (henRadio)  henRadio.checked  = true;
-    if (hen2Radio) hen2Radio.checked = true;
+    var flavor = storage.getString('jailbreakFlavor', 'GoldHEN');
+    if (['GoldHEN', 'PS4HEN', 'nexHEN'].indexOf(flavor) === -1) flavor = 'GoldHEN';
+    user.currentJbFlavor = flavor;
+    var henRadio = document.querySelector('input[name="hen"][value="' + flavor + '"]');
+    if (henRadio) henRadio.checked = true;
 }
 
 // Show or hide HEN radio buttons based on firmware support
@@ -133,9 +132,9 @@ function updateHenFlavorVisibility(fwVersion) {
         storage.set('jailbreakFlavor', 'PS4HEN');
     }
 
-    toggleVisibility(nexHENInputInitial.id, !hidenexHEN);
-    toggleVisibility(nexHENInputExploit.id, !hidenexHEN);
+    if (nexHENInputInitial) toggleVisibility(nexHENInputInitial.id, !hidenexHEN);
+    if (nexHENInputExploit) toggleVisibility(nexHENInputExploit.id, !hidenexHEN);
 
-    toggleVisibility(PS4HENInputInitial.id, !hidePS4HEN);
-    toggleVisibility(PS4HENInputExploit.id, !hidePS4HEN);
+    if (PS4HENInputInitial) toggleVisibility(PS4HENInputInitial.id, !hidePS4HEN);
+    if (PS4HENInputExploit) toggleVisibility(PS4HENInputExploit.id, !hidePS4HEN);
 }
