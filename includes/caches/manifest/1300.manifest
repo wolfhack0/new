@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v4
+# v5-wolf-offline-20261210
 # Generated on 2026-12-04
 
 CACHE:
@@ -111,5 +111,12 @@ CACHE:
 ../../../src/wobkot/worker.js
 ../../../src/kpatches/1300.bin
 
+../../../cache.html
+../../../wolf-store.css?v=wolf-clean-2
+../../../wolf-store.js
+../../../wolf-assets/wolf-store-background.jpeg
+../../../wolf-assets/games-barcode.jpeg
+../../../wolf-assets/wolf-mascot.jpg
+../../../wolf-assets/wolf-mascot-3d.png
 NETWORK:
 *
