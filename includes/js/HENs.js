@@ -31,10 +31,13 @@ function nexHEN() {
 }
 
 function chooseHEN() {
-    // Wolf Store customer mode is locked to GoldHEN. Never fall back to another HEN.
-    user.currentJbFlavor = 'GoldHEN';
-    storage.set('jailbreakFlavor', 'GoldHEN');
-    GoldHEN();
+    if (user.currentJbFlavor === 'PS4HEN') {
+        PS4HEN();
+    } else if (user.currentJbFlavor === 'nexHEN'){
+        nexHEN();
+    } else {
+        GoldHEN();
+    }
 }
 
 function setGoldHENVer(value) {
@@ -77,20 +80,21 @@ function isGoldHENVersionAllowed(version) {
 }
 
 function saveJbFlavor(name, value) {
-    // User-facing HEN selection is disabled in Wolf Store.
-    value = 'GoldHEN';
     storage.set('jailbreakFlavor', value);
+    // Sync the other radio button
+    var otherName = (name === 'hen') ? 'hen2' : 'hen';
+    var otherHenRadio = document.querySelector('input[name="' + otherName + '"][value="' + value + '"]');
+    if (otherHenRadio) otherHenRadio.checked = true;
     user.currentJbFlavor = value;
     chooseHEN();
 }
 
 function loadJbFlavor() {
-    // Wolf Store fixed mode: GoldHEN only; ignore any previously saved alternate HEN.
-    var flavor = 'GoldHEN';
-    storage.set('jailbreakFlavor', 'GoldHEN');
-    user.currentJbFlavor = flavor;
-    var henRadio = document.querySelector('input[name="hen"][value="' + flavor + '"]');
-    if (henRadio) henRadio.checked = true;
+    var flavor = user.currentJbFlavor || DEFAULT_HEN;
+    var henRadio  = document.querySelector('input[name="hen"][value="' + flavor + '"]');
+    var hen2Radio = document.querySelector('input[name="hen2"][value="' + flavor + '"]');
+    if (henRadio)  henRadio.checked  = true;
+    if (hen2Radio) hen2Radio.checked = true;
 }
 
 // Show or hide HEN radio buttons based on firmware support
@@ -119,14 +123,19 @@ function updateHenFlavorVisibility(fwVersion) {
             toggleVisibility(goldHenInputExploit.id, !hideGoldHEN);
             toggleVisibility(goldHenVersionSelector.id, !hideGoldHEN);
         }
-        // Keep GoldHEN as the selected payload; compatibility is handled by the exploit result.
-        user.currentJbFlavor = 'GoldHEN';
-        storage.set('jailbreakFlavor', 'GoldHEN');
+        var henInputs = document.querySelectorAll(
+            'input[name="hen"][value="PS4HEN"], input[name="hen2"][value="PS4HEN"]'
+        );
+        for (var i = 0; i < henInputs.length; i++) {
+            henInputs[i].checked = true;
+        }
+        user.currentJbFlavor = 'PS4HEN';
+        storage.set('jailbreakFlavor', 'PS4HEN');
     }
 
-    if (nexHENInputInitial) toggleVisibility(nexHENInputInitial.id, !hidenexHEN);
-    if (nexHENInputExploit) toggleVisibility(nexHENInputExploit.id, !hidenexHEN);
+    toggleVisibility(nexHENInputInitial.id, !hidenexHEN);
+    toggleVisibility(nexHENInputExploit.id, !hidenexHEN);
 
-    if (PS4HENInputInitial) toggleVisibility(PS4HENInputInitial.id, !hidePS4HEN);
-    if (PS4HENInputExploit) toggleVisibility(PS4HENInputExploit.id, !hidePS4HEN);
+    toggleVisibility(PS4HENInputInitial.id, !hidePS4HEN);
+    toggleVisibility(PS4HENInputExploit.id, !hidePS4HEN);
 }
