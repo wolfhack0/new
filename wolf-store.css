@@ -74,3 +74,204 @@ body.wolf-games-active #wolf-games-panel.is-open{display:flex!important}
 #wolf-games-panel img{height:min(29vh,290px)}
 #wolf-games-close{display:none!important}
 @media(max-aspect-ratio:4/3){#wolf-store-nav{max-width:62vw;top:37.7vh}.wolf-engine-window{top:43vh;height:38vh}#wolf-games-panel{left:18vw;width:64vw;top:43vh;height:38vh}}
+
+/* Minimal Wolf Store landing panel: one action only. */
+#initial-screen { display:flex!important; min-height:0!important; height:100%!important; padding:0!important; justify-content:center!important; align-items:center!important; }
+#initial-screen > * { display:none!important; }
+#initial-screen > #pslogo { display:flex!important; position:static!important; margin:0!important; padding:0!important; border:0!important; background:transparent!important; box-shadow:none!important; cursor:pointer; }
+#pslogo #ps-logo-container { display:flex!important; align-items:center; justify-content:center; min-width:clamp(190px,22vw,330px); min-height:clamp(62px,8vh,92px); padding:14px 30px; border:2px solid #f2c94c; border-radius:12px; background:linear-gradient(180deg,#302407 0%,#090806 100%); box-shadow:0 0 18px rgba(224,174,35,.48),inset 0 0 12px rgba(255,215,95,.12); transition:transform .18s ease,box-shadow .18s ease; }
+#pslogo:active #ps-logo-container { transform:scale(.97); }
+#pslogo .wolf-launch-label { display:block; color:#ffe17a; font-size:clamp(19px,2vw,30px); font-weight:900; letter-spacing:.02em; white-space:nowrap; text-shadow:0 2px 7px #000; }
+/* Hide the original PlayStation logo, joystick/device labels, payload widgets and debug panels from the visible square. */
+#ps-logo, #ps-logo-container svg, #flavor-telegram-label, .compatibilityMessage, #choosejb-initial, #stopAutoJb, #scrollDown, #exploit-main-screen, #exploitContainer, #exploit-status-panel, #payloadsSection, #site-footer { display:none!important; }
+/* The exploit engine remains loaded in the page, while its technical interface stays out of sight. */
+.wolf-engine-window { overflow:hidden!important; }
+
+/* Fix games page: keep the instruction and barcode fully inside the central artwork panel. */
+#wolf-games-panel {
+  top: 40.2vh !important;
+  height: 40.2vh !important;
+  left: 21.5vw !important;
+  width: 57vw !important;
+  padding: 10px 14px !important;
+  gap: 9px !important;
+  overflow: hidden !important;
+  justify-content: center !important;
+}
+#wolf-games-panel h2 {
+  margin: 0 !important;
+  max-width: 95%;
+  line-height: 1.35 !important;
+  font-size: clamp(13px, 1.35vw, 21px) !important;
+}
+#wolf-games-panel img {
+  display: block;
+  width: auto !important;
+  height: min(22vh, 190px) !important;
+  max-height: 54% !important;
+  max-width: min(42%, 220px) !important;
+  object-fit: contain !important;
+  padding: 4px !important;
+  margin: 0 auto !important;
+}
+@media (max-height: 600px) {
+  #wolf-games-panel { top: 40vh !important; height: 40vh !important; gap: 4px !important; }
+  #wolf-games-panel img { height: 18vh !important; max-height: 52% !important; }
+  #wolf-games-panel h2 { font-size: clamp(11px, 1.25vw, 16px) !important; }
+}
+@media (max-aspect-ratio: 4/3) {
+  #wolf-games-panel { left: 18vw !important; width: 64vw !important; top: 40vh !important; height: 40vh !important; }
+  #wolf-games-panel img { max-width: 48% !important; }
+}
+
+/* Fully automatic customer mode: no settings and no manual launch control. */
+#pslogo { display:none!important; }
+#initial-screen { justify-content:center!important; }
+#initial-screen > * { display:none!important; }
+
+
+/* Clean customer view: remove the translucent/blurred engine layer from the artwork panel. */
+.wolf-engine-window{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;}
+#initial-screen{background:transparent!important;}
+#initial-screen>*{display:none!important;}
+#pslogo,#exploitRun{display:none!important;visibility:hidden!important;}
+.wolf-status{background:rgba(0,0,0,.76)!important;border:1px solid rgba(218,173,47,.8)!important;backdrop-filter:none!important;}
+/* Keep the original exploit DOM available to its scripts, but never paint the technical screen. */
+#exploit-main-screen,#exploitContainer,#exploit-status-panel,#payloadsSection,#site-footer{display:none!important;}
+
+/* FINAL FIX: keep the exploit DOM alive for its scripts, but do not render its
+   old dashboard/blue container over the Wolf Store artwork. The status overlay
+   and navigation are siblings of this container and remain visible. */
+main.wolf-engine-window,
+main.wolf-engine-window * {
+  visibility: hidden !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+main.wolf-engine-window {
+  position: fixed !important;
+  inset: 0 auto auto 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 1px !important;
+  max-height: 1px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
+
+/* User-requested compact manual launch UI: show the launch button and HEN choices
+   inside the center artwork square, while keeping the original engine DOM alive. */
+main.wolf-engine-window,
+main.wolf-engine-window * { visibility: visible !important; }
+main.wolf-engine-window {
+  position: fixed !important;
+  left: 21.5vw !important;
+  top: 43.3vh !important;
+  width: 57vw !important;
+  height: 38.1vh !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  pointer-events: auto !important;
+  z-index: 10 !important;
+}
+main.wolf-engine-window > #initial-screen {
+  display: flex !important;
+  visibility: visible !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  padding: 7px !important;
+  margin: 0 !important;
+  gap: 7px !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+}
+main.wolf-engine-window > #initial-screen > * { display: none !important; }
+main.wolf-engine-window > #initial-screen > #pslogo,
+main.wolf-engine-window > #initial-screen > #choosejb-initial {
+  display: flex !important;
+  visibility: visible !important;
+  position: static !important;
+  flex: 0 0 auto !important;
+  max-width: 92% !important;
+  margin: 0 !important;
+}
+main.wolf-engine-window > #initial-screen > #pslogo {
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+}
+#pslogo #ps-logo-container {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 7px 22px !important;
+  border: 1px solid #f2c94c !important;
+  border-radius: 8px !important;
+  background: linear-gradient(180deg,#302407 0%,#090806 100%) !important;
+  box-shadow: 0 0 10px rgba(224,174,35,.4) !important;
+}
+#pslogo .wolf-launch-label {
+  display: block !important;
+  font-size: clamp(12px,1.15vw,17px) !important;
+  line-height: 1.25 !important;
+  color: #ffe17a !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+}
+#choosejb-initial {
+  width: min(94%, 480px) !important;
+  box-sizing: border-box !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  padding: 6px 9px !important;
+  margin: 0 !important;
+  border: 1px solid rgba(218,173,47,.85) !important;
+  border-radius: 7px !important;
+  background: rgba(5,5,5,.76) !important;
+  box-shadow: none !important;
+}
+#choosejb-initial h3 { font-size: clamp(10px,.85vw,13px) !important; margin: 0 0 3px !important; }
+#choosejb-initial > div { display:flex !important; flex-direction:row !important; flex-wrap:wrap !important; justify-content:center !important; gap:5px !important; }
+#choosejb-initial label {
+  display:flex !important;
+  align-items:center !important;
+  width:auto !important;
+  margin:0 !important;
+  padding:3px 7px !important;
+  border-width:1px !important;
+  border-radius:5px !important;
+  background:rgba(55,45,20,.8) !important;
+}
+#choosejb-initial input[type="radio"] { width:12px !important; height:12px !important; margin:0 0 0 5px !important; }
+#choosejb-initial label span { font-size:clamp(10px,.8vw,13px) !important; line-height:1.15 !important; font-weight:700 !important; }
+/* Do not paint old technical screens; only the two customer controls above are visible. */
+main.wolf-engine-window > #exploit-main-screen,
+main.wolf-engine-window > #exploit-main-screen * { display:none !important; visibility:hidden !important; }
+@media (max-aspect-ratio:4/3) {
+  main.wolf-engine-window { left:18vw !important; width:64vw !important; }
+  #choosejb-initial { width:96% !important; }
+}
