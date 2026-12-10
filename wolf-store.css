@@ -286,3 +286,18 @@ main.wolf-engine-window > #exploit-main-screen * { display:none !important; visi
   main.wolf-engine-window { left:18vw !important; width:64vw !important; }
   #choosejb-initial { width:96% !important; }
 }
+
+
+/* WOLF STORE: larger exploit launch button */
+#exploitRun {
+    width: 86px !important;
+    height: 66px !important;
+    min-width: 86px !important;
+    min-height: 66px !important;
+    padding: 12px !important;
+    border-radius: 14px !important;
+}
+#exploitRun svg {
+    width: 42px !important;
+    height: 42px !important;
+}
