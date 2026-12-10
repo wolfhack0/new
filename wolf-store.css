@@ -74,7 +74,18 @@ body.wolf-games-active #wolf-games-panel.is-open{display:flex!important}
 #wolf-games-panel img{height:min(29vh,290px)}
 #wolf-games-close{display:none!important}
 @media(max-aspect-ratio:4/3){#wolf-store-nav{max-width:62vw;top:37.7vh}.wolf-engine-window{top:43vh;height:38vh}#wolf-games-panel{left:18vw;width:64vw;top:43vh;height:38vh}}
+/* تكبير زر اضغط للتشغيل */
+#exploitRun {
+    width: 85px !important;
+    height: 65px !important;
+    padding: 12px !important;
+    border-radius: 12px !important;
+}
 
+#exploitRun svg {
+    width: 42px !important;
+    height: 42px !important;
+}
 /* Minimal Wolf Store landing panel: one action only. */
 #initial-screen { display:flex!important; min-height:0!important; height:100%!important; padding:0!important; justify-content:center!important; align-items:center!important; }
 #initial-screen > * { display:none!important; }
