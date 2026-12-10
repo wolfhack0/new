@@ -138,3 +138,31 @@ body.wolf-games-active #wolf-games-panel.is-open{display:flex!important}
 .wolf-status{background:rgba(0,0,0,.76)!important;border:1px solid rgba(218,173,47,.8)!important;backdrop-filter:none!important;}
 /* Keep the original exploit DOM available to its scripts, but never paint the technical screen. */
 #exploit-main-screen,#exploitContainer,#exploit-status-panel,#payloadsSection,#site-footer{display:none!important;}
+
+/* FINAL FIX: keep the exploit DOM alive for its scripts, but do not render its
+   old dashboard/blue container over the Wolf Store artwork. The status overlay
+   and navigation are siblings of this container and remain visible. */
+main.wolf-engine-window,
+main.wolf-engine-window * {
+  visibility: hidden !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+main.wolf-engine-window {
+  position: fixed !important;
+  inset: 0 auto auto 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 1px !important;
+  max-height: 1px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
