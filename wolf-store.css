@@ -315,3 +315,13 @@ main.wolf-engine-window > #exploit-main-screen * { display:none !important; visi
 #pslogo {
     transform: scale(1.15) !important;
 }
+#pslogo #ps-logo-container::after {
+    content: "اضغط للتشغيل";
+    display: block;
+    color: #ffe17a;
+    font-size: clamp(19px, 2vw, 28px);
+    font-weight: 900;
+    text-align: center;
+    white-space: nowrap;
+    text-shadow: 0 2px 7px #000;
+}
