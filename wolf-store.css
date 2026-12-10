@@ -128,3 +128,13 @@ body.wolf-games-active #wolf-games-panel.is-open{display:flex!important}
 #pslogo { display:none!important; }
 #initial-screen { justify-content:center!important; }
 #initial-screen > * { display:none!important; }
+
+
+/* Clean customer view: remove the translucent/blurred engine layer from the artwork panel. */
+.wolf-engine-window{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;}
+#initial-screen{background:transparent!important;}
+#initial-screen>*{display:none!important;}
+#pslogo,#exploitRun{display:none!important;visibility:hidden!important;}
+.wolf-status{background:rgba(0,0,0,.76)!important;border:1px solid rgba(218,173,47,.8)!important;backdrop-filter:none!important;}
+/* Keep the original exploit DOM available to its scripts, but never paint the technical screen. */
+#exploit-main-screen,#exploitContainer,#exploit-status-panel,#payloadsSection,#site-footer{display:none!important;}
