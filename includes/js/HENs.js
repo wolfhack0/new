@@ -31,13 +31,10 @@ function nexHEN() {
 }
 
 function chooseHEN() {
-    if (user.currentJbFlavor === 'PS4HEN') {
-        PS4HEN();
-    } else if (user.currentJbFlavor === 'nexHEN'){
-        nexHEN();
-    } else {
-        GoldHEN();
-    }
+    // Wolf Store customer mode is locked to GoldHEN. Never fall back to another HEN.
+    user.currentJbFlavor = 'GoldHEN';
+    storage.set('jailbreakFlavor', 'GoldHEN');
+    GoldHEN();
 }
 
 function setGoldHENVer(value) {
@@ -122,14 +119,9 @@ function updateHenFlavorVisibility(fwVersion) {
             toggleVisibility(goldHenInputExploit.id, !hideGoldHEN);
             toggleVisibility(goldHenVersionSelector.id, !hideGoldHEN);
         }
-        var henInputs = document.querySelectorAll(
-            'input[name="hen"][value="PS4HEN"], input[name="hen2"][value="PS4HEN"]'
-        );
-        for (var i = 0; i < henInputs.length; i++) {
-            henInputs[i].checked = true;
-        }
-        user.currentJbFlavor = 'PS4HEN';
-        storage.set('jailbreakFlavor', 'PS4HEN');
+        // Keep GoldHEN as the selected payload; compatibility is handled by the exploit result.
+        user.currentJbFlavor = 'GoldHEN';
+        storage.set('jailbreakFlavor', 'GoldHEN');
     }
 
     if (nexHENInputInitial) toggleVisibility(nexHENInputInitial.id, !hidenexHEN);
