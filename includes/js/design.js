@@ -26,7 +26,11 @@ function setTheme(color) {
 }
 
 function loadLayout() {
-    var savedTheme = storage.getString('theme', 'index');
+    // Force the compact layout on every exploit-page visit.
+    var savedTheme = 'compact';
+    storage.set('theme', 'compact');
+    var forcedStyleSheet = document.getElementById('main-stylesheet');
+    if (forcedStyleSheet) forcedStyleSheet.setAttribute('href', './includes/css/layouts/compact.css');
 
     // Find the radio button matching the saved layout
     var radioElement = document.querySelector('input[name="theme"][value="' + savedTheme + '"]');

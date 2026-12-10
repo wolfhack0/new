@@ -80,17 +80,17 @@ function isGoldHENVersionAllowed(version) {
 }
 
 function saveJbFlavor(name, value) {
-    // HEN flavor is selected on the cache/setup screen and retained for the exploit page.
-    var allowed = ['GoldHEN', 'PS4HEN', 'nexHEN'];
-    if (allowed.indexOf(value) === -1) value = 'GoldHEN';
+    // User-facing HEN selection is disabled in Wolf Store.
+    value = 'GoldHEN';
     storage.set('jailbreakFlavor', value);
     user.currentJbFlavor = value;
     chooseHEN();
 }
 
 function loadJbFlavor() {
-    var flavor = storage.getString('jailbreakFlavor', 'GoldHEN');
-    if (['GoldHEN', 'PS4HEN', 'nexHEN'].indexOf(flavor) === -1) flavor = 'GoldHEN';
+    // Wolf Store fixed mode: GoldHEN only; ignore any previously saved alternate HEN.
+    var flavor = 'GoldHEN';
+    storage.set('jailbreakFlavor', 'GoldHEN');
     user.currentJbFlavor = flavor;
     var henRadio = document.querySelector('input[name="hen"][value="' + flavor + '"]');
     if (henRadio) henRadio.checked = true;
