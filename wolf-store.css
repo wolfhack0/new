@@ -1,0 +1,76 @@
+/* WOLF STORE fixed artwork: all interactive content stays inside the center panel. */
+html, body.wolf-store-body { width:100%; height:100%; min-height:100%; margin:0; overflow:hidden; background:#050505 url('./wolf-assets/wolf-store-background.jpeg') center center / 100% 100% no-repeat !important; }
+body.wolf-store-body { color:#fff; font-family:Arial,sans-serif; }
+.wolf-engine-window { position:fixed !important; left:21.5vw; top:38.2vh; width:57vw; height:43.2vh; max-width:none !important; min-height:0 !important; margin:0 !important; padding:8px 12px !important; overflow:auto !important; box-sizing:border-box; background:rgba(0,0,0,.30) !important; border:0 !important; border-radius:10px; scrollbar-color:#d9a91e #171717; z-index:5; }
+#initial-screen { min-height:0 !important; height:auto !important; padding:8px !important; gap:8px; background:transparent !important; }
+#brand-banner { margin:0 0 4px !important; }
+#brand-banner h1 { font-size:clamp(20px,2.2vw,34px) !important; color:#f4ca42 !important; text-shadow:0 2px 8px #000,0 0 12px #b8860b; }
+#initial-screen > header { position:static !important; display:flex; justify-content:center; gap:8px; margin:0 0 5px; }
+#initial-screen > header button { background:#211a08 !important; color:#f5d15c !important; border:1px solid #b88a16; }
+#pslogo { transform:scale(.55); transform-origin:center; margin:-20px 0 !important; }
+#initial-screen p, #initial-screen label, #initial-screen button { font-size:clamp(11px,1vw,15px); }
+#choosejb-initial { background:rgba(20,17,10,.88) !important; border:1px solid #a77b12; padding:10px !important; }
+#exploit-main-screen { display:block !important; width:100% !important; min-height:0 !important; padding:8px 0 !important; background:transparent !important; }
+#exploitContainer { display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:10px; width:100%; height:auto; }
+#exploit-status-panel, #payloadsSection { min-width:0; max-height:36vh; overflow:auto; background:rgba(12,12,12,.94) !important; border:1px solid #a98219; border-radius:9px; padding:10px !important; }
+#exploit-status-panel h2, #payloadsSection h2 { color:#f4ca42; font-size:clamp(13px,1.2vw,18px) !important; }
+#DebugConsole { min-height:65px !important; max-height:110px; padding:8px !important; }
+#site-footer { display:none !important; }
+#wolf-store-nav { position:fixed; z-index:30; left:50%; top:34.5vh; transform:translateX(-50%); display:flex; gap:10px; }
+.wolf-nav-btn { border:1px solid #e6b82e; color:#ffe17a; background:linear-gradient(#28200b,#080705); border-radius:20px; padding:6px 24px; font-weight:800; font-size:clamp(12px,1vw,16px); box-shadow:0 0 10px #9e761b; cursor:pointer; }
+.wolf-nav-btn:active { transform:scale(.97); }
+#wolf-games-panel { display:none; position:fixed; z-index:50; left:22.5vw; top:39.5vh; width:55vw; height:40.5vh; box-sizing:border-box; background:rgba(5,5,5,.97); border:2px solid #d7a91e; border-radius:12px; color:#ffe17a; text-align:center; padding:12px; align-items:center; justify-content:center; flex-direction:column; gap:8px; }
+#wolf-games-panel.is-open { display:flex; }
+#wolf-games-panel h2 { font-size:clamp(14px,1.6vw,24px); margin:0; text-shadow:0 1px 8px #a87908; }
+#wolf-games-panel img { height:min(27vh,260px); max-width:90%; object-fit:contain; background:#fff; padding:5px; border-radius:5px; }
+#wolf-games-close { position:absolute; top:5px; right:8px; border:1px solid #d7a91e; background:#181208; color:#ffe17a; border-radius:50%; width:30px; height:30px; font-size:18px; }
+@media (max-aspect-ratio: 4/3) { .wolf-engine-window { left:18vw; width:64vw; } #wolf-games-panel { left:19vw; width:62vw; } }
+
+/* Wolf Store operation feedback */
+.wolf-status{position:fixed;z-index:45;left:23vw;top:40vh;width:54vw;height:38vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px;background:rgba(4,4,4,.96);border:2px solid #d8ad2e;border-radius:12px;text-align:center;color:#fff;direction:rtl;box-shadow:0 0 24px rgba(225,176,35,.28)}
+.wolf-status.is-hidden{display:none}
+.wolf-status-ring{width:min(19vh,190px);height:min(19vh,190px);border:4px solid #d5a72c;border-radius:50%;overflow:hidden;background:#111;box-shadow:0 0 18px rgba(218,171,38,.45)}
+.wolf-status-ring img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.wolf-progress{width:72%;height:10px;border:1px solid #c89a1c;border-radius:20px;background:#171717;overflow:hidden}
+#wolf-progress-fill{display:block;width:0;height:100%;background:linear-gradient(90deg,#9c7413,#ffe17a);transition:width .35s}
+#wolf-status-title{font-size:clamp(16px,2vw,28px);font-weight:900;color:#ffdc63;margin:0}
+#wolf-status-message{font-size:clamp(12px,1.25vw,18px);margin:0;color:#fff}
+.wolf-status.is-success{border-color:#25c46a;box-shadow:0 0 24px rgba(37,196,106,.35)}
+.wolf-status.is-success .wolf-status-ring{border-color:#25c46a;box-shadow:0 0 20px rgba(37,196,106,.55)}
+.wolf-status.is-success #wolf-status-title{color:#45e58a}
+.wolf-status.is-success #wolf-progress-fill{background:linear-gradient(90deg,#168b48,#4af29a)}
+.wolf-status.is-failure{border-color:#e43d3d;box-shadow:0 0 24px rgba(228,61,61,.35)}
+.wolf-status.is-failure .wolf-status-ring{border-color:#e43d3d;box-shadow:0 0 20px rgba(228,61,61,.55)}
+.wolf-status.is-failure #wolf-status-title{color:#ff6666}
+.wolf-status.is-failure #wolf-progress-fill{background:linear-gradient(90deg,#9b1717,#ff5555)}
+@media(max-aspect-ratio:4/3){.wolf-status{left:19vw;width:62vw}}
+
+/* Latest Wolf Store refinement: isolated 3D mascot, no badge/background. */
+.wolf-status-ring{width:min(27vh,260px);height:min(27vh,260px);border:0!important;border-radius:0!important;overflow:visible!important;background:transparent!important;box-shadow:none!important;display:flex;align-items:center;justify-content:center}
+.wolf-status-ring img{width:100%;height:100%;object-fit:contain;object-position:center;background:transparent!important;filter:drop-shadow(0 8px 12px rgba(0,0,0,.7));animation:wolf-float 2.8s ease-in-out infinite}
+.wolf-status.is-success .wolf-status-ring,.wolf-status.is-failure .wolf-status-ring{border:0!important;box-shadow:none!important}
+@keyframes wolf-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+/* Settings and appearance controls are not shown on the exploit page. */
+.wolf-store-body .settings-btn,.wolf-store-body .about-btn,.wolf-store-body .theme-btn{display:none!important}
+@media(prefers-reduced-motion:reduce){.wolf-status-ring img{animation:none}}
+
+/* Final navigation flow: configuration is performed on cache.html only. */
+.wolf-store-body .settings-btn,.wolf-store-body .about-btn,.wolf-store-body .theme-btn,#settings-popup-overlay,#theme-popup-overlay,#about-popup-overlay{display:none!important}
+/* Use the transparent 3D mascot without a tile, circle, or image backdrop. */
+.wolf-status-ring{background:transparent!important;border:0!important;border-radius:0!important;overflow:visible!important;box-shadow:none!important}
+.wolf-status-ring img{object-fit:contain!important;background:transparent!important}
+.wolf-status.is-success{border-color:#25c46a}.wolf-status.is-failure{border-color:#e43d3d}
+
+
+/* Separate top-level pages: Edit and Games. Only the selected page is visible. */
+#wolf-store-nav{position:fixed;z-index:60;left:50%;top:38.35vh;transform:translateX(-50%);display:flex;gap:clamp(8px,1.2vw,18px);width:max-content;max-width:54vw;justify-content:center}
+.wolf-nav-btn{min-width:clamp(120px,13vw,220px);padding:clamp(7px,.8vw,12px) clamp(14px,2vw,30px);border-radius:8px;font-size:clamp(12px,1.15vw,18px);transition:background .18s,border-color .18s,box-shadow .18s}
+.wolf-nav-btn.is-active{background:linear-gradient(180deg,#f3cd58,#9b7011);color:#090704;border-color:#ffe58a;box-shadow:0 0 16px rgba(236,188,54,.7)}
+.wolf-engine-window{top:43.3vh;height:38.1vh}
+#wolf-games-panel{top:43.3vh;height:38.1vh;left:21.5vw;width:57vw;border:0;border-radius:8px;background:rgba(0,0,0,.28);box-shadow:none}
+body.wolf-games-active .wolf-engine-window{display:none!important}
+body:not(.wolf-games-active) #wolf-games-panel{display:none!important}
+body.wolf-games-active #wolf-games-panel.is-open{display:flex!important}
+#wolf-games-panel img{height:min(29vh,290px)}
+#wolf-games-close{display:none!important}
+@media(max-aspect-ratio:4/3){#wolf-store-nav{max-width:62vw;top:37.7vh}.wolf-engine-window{top:43vh;height:38vh}#wolf-games-panel{left:18vw;width:64vw;top:43vh;height:38vh}}
