@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v5-wolf-offline-20261210
+# v6-wolf-offline-assets-20261210
 # Generated on 2026-11-21
 
 CACHE:
@@ -134,6 +134,7 @@ CACHE:
 
 ../../../cache.html
 ../../../wolf-store.css?v=wolf-clean-2
+../../../wolf-store.css
 ../../../wolf-store.js
 ../../../wolf-assets/wolf-store-background.jpeg
 ../../../wolf-assets/games-barcode.jpeg
